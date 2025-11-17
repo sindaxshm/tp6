@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tâches</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <nav>
+        <a href="/">Accueil</a>
+        <a href="/tasks">Tâches</a>
+        <a href="/about">À propos</a>
+        <a href="/contact">Contact</a>
+    </nav>
+    
+    <h1>Tâches (<%= totalTasks %>)</h1>
+    
+    <form action="/api/tasks" method="POST">
+        <input type="text" name="title" placeholder="Nouvelle tâche" required>
+        <button type="submit">Ajouter</button>
+    </form>
+    
+    <ul>
+        <% tasks.forEach(task => { %>
+            <li>
+                <%= task.title %>
+                <% if (task.done) { %> ✅ <% } %>
+            </li>
+        <% }); %>
+    </ul>
+</body>
+</html>
